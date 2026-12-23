@@ -1,0 +1,27 @@
+
+DBMS ()
+METADADOS-> os dados sobre os dados
+
+Atomicidade é um conceito que vem dos Sistemas Gerenciadores de Banco de Dados (SGBDs). Trata-se de uma propriedade de transações em bancos de dados que garante que todas as etapas de uma transação sejam concluídas ou revertidas o que evita a perda ou corrupção de dados. Um problema de atomicidade em um banco de dados pode ocorrer quando uma transação não é concluída por completo ou é revertida
+
+A redundância controlada é uma técnica de banco de dados que evita a duplicidade
+de informações. É utilizada principalmente em bases de dados que têm muitos leitores e
+poucas operações de escrita. 
+
+ESCALABILIDADE
+Minimundo ou Universo de discurso (UoD – Universe of Discourse)
+• Representa algum aspecto do mundo real;
+• É a parte do Mundo real sobre o qual vai ser criado o Banco de Dados e sua aplicação;
+• Coleção logicamente coerente de dados com algum significado inerente;
+• Construído para uma finalidade específica;
+• Manual ou Informatizado;
+• Complexidade variável e Qualquer tamanho.
+
+
+SGBD – SISTEMA DE GERENCIAMENTO DE BANCO DE DADOS
+• DBMS (DataBase Management Systems) – sistema de gerenciamento de banco de
+dados que permite a criação, manipulação e administração de bancos de dados.
+• Incorpora as funções de definição, recuperação e alteração de dados em um banco
+de dados;
+
+

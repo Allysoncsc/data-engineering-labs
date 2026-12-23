@@ -1,0 +1,20 @@
+
+
+select * from almox.t_almoxarifado where isn_almoxarifado in 
+(select unnest(string_to_array(tp.vlr_parametro, ',')::integer[])
+ from almox.t_parametro tp where tp.isn_parametro = 34
+)
+
+string_tp_array(...,',') separa os múmeros pela vírgula
+::integer[] converte os elementos em um array de inteiros
+unnest(...) transforma o array em linhas
+
+
+-----------WINDOW FUNCTIONS funções de janela 
+RANK() OVER (ORDER BY tris.qtd_item_saida) as rank_mais_vendidadas -> cria uma coluna e ordena pelo campo inteiro selecionado
+DANSE_RANK() -> MUDA O COMPORTAMENTO DE EXIBIÇÃO DO RANK NA HORA QUE TIVER UM EMPATE ELE COLOCA NA ORDEM O RANK() EMPATA E MOSTRA O MESMO VALOR NO CAMPO CRIADO
+
+row_number() over (order by tmcm.vlr_unitario  ) as posicicao 
+
+avg()-> 
+

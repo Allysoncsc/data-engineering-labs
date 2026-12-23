@@ -7,14 +7,56 @@
 | `test` | Adicionar ou ajustar testes | `test(api): cobre respostas com erro` |
 | `chore` | Fazer manutenção ou configuração geral | `chore: configura a estrutura inicial do projeto` |
 
-python
-anaconda-> abrir anaconda prompt-> clicar no link
-vscode-> python, jupyter, 
-Kaggle
-base de dados gov
 
-Libs
-    pip install pandas pyautogy
-pyautogy-> lib para controlar mause e teclado
-openpyxl -> ajuda o pandas a ler excel -> escrita das teclas ver na documentação
-pandas-> Ferramenta mais usada para tratar dados
+
+1. Fundamentos e Boas Práticas de Engenharia (Seu diferencial)
+
+Muitos profissionais de dados escrevem scripts soltos; saber estruturar código como software coloca você na frente para vagas sênior e de arquitetura:
+• Estruturas de dados nativas: Listas, dicionários, sets, tuplas e list/dict comprehensions (essenciais para manipular JSONs complexos).
+• Tipagem e Validação: Type Hints (para manter a clareza de tipos parecida com o Java) e Pydantic para validar contratos e esquemas de dados na ingestão.
+• Gerenciamento de ambientes e dependências: venv, pip, Poetry ou uv.
+• Testes e Qualidade: pytest (testes unitários em pipelines) e linters/formatadores como Ruff ou Black.
+• Logging e Tratamento de Erros: Uso da biblioteca padrão logging (nunca print() em produção), retries (tenacity) e tratamento de exceções.
+
+2. Manipulação e Processamento de Dados
+
+Você precisa saber processar tanto arquivos pequenos na memória quanto grandes volumes distribuídos:
+• Pandas e Polars: Pandas é o padrão legado/onipresente para arquivos CSV, Parquet, Excel e transformações em memória; Polars é a alternativa moderna e muito mais rápida (baseada em Rust) que vem ganhando forte adoção.
+• PySpark (Apache Spark): Obrigatório para processamento distribuído de Big Data. Foque na API de DataFrames, particionamento, joins otimizados (broadcast join), leitura/escrita em formatos colunares (Parquet, Delta Lake, Iceberg) e entendimento de execução lazy (avaliação preguiçosa).
+• DuckDB: Muito usado hoje para processamento analítico rápido em máquina única ou serverless dentro de scripts Python.
+
+3. Ingestão, Conectores e APIs
+
+Engenheiros de dados passam boa parte do tempo movendo dados entre sistemas:
+• Consumo de APIs REST: Bibliotecas requests ou httpx (incluindo paginação, autenticação OAuth/API Key, rate limiting e requisições assíncronas com asyncio).
+• Conexão com Bancos de Dados: SQLAlchemy, psycopg2 (PostgreSQL) e drivers nativos para Data Warehouses (BigQuery, Snowflake, Redshift).
+• SDKs de Cloud: boto3 (AWS para S3, Glue, Lambda), google-cloud-bigquery / google-cloud-storage (GCP) ou azure-storage-blob (Azure).
+
+4. Orquestração como Código
+
+• Apache Airflow: Saber escrever DAGs em Python (TaskFlow API, Operators, Sensors, XComs, gerenciamento de conexões e variáveis, idempotência).
+• Ferramentas modernas como Dagster ou Prefect seguem a mesma lógica de pipelines declarativos em Python.
+
+5. O que muda especificamente para Arquiteto de Dados?
+
+Para vagas de arquitetura, o código Python deixa de ser o foco principal do dia a dia, mas você precisa dominá-lo o suficiente para:
+• Definir padrões e templates: Criar bibliotecas internas (wrappers de ingestão, padrões de logging e validação de contratos de dados) para o time usar.
+• Tomar decisões de performance e custo: Saber quando usar Python puro/DuckDB/Polars (dados pequenos/médios, baixo custo) versus PySpark (terabytes de dados, cluster distribuído).
+• Code Review e Governança: Revisar pipelines de engenheiros júnior/pleno garantindo idempotência, segurança de credenciais e observabilidade.
+
+Resumo da Rota Prática (Do que estudar primeiro)
+
+
+Prioridade	Tópico / Biblioteca	Objetivo Principal
+1ª
+	Sintaxe, Type Hints, logging, venv	Escrever código limpo e organizável
+2ª
+	requests + Pydantic + SQLAlchemy	Extrair dados de APIs, validar e salvar no banco
+3ª
+	Pandas / Polars + formatos Parquet	Transformar dados tabulares e semiestruturados (JSON)
+4ª
+	Apache Airflow (DAGs)	Orquestrar e agendar os scripts criados
+5ª
+	PySpark + SDK Cloud (boto3 / GCP)	Escalar pipelines para Big Data e Data Lakes
+
+
